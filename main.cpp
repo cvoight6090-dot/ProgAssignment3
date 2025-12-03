@@ -120,7 +120,38 @@ void printPath(pair<int,int> exitcell,
 // bool dfs(……) {
 //     // Your code here
 // }
+bool dfs(int r, int c,const vector<vector<int>>& maze, vector<vector<int>>& visited,
+                 vector<vector<int>>& parent_r,
+                vector<vector<int>>& parent_c,int exit_r,int exit_c) {
+    int N = maze.size();
+    int M = maze[0].size();
 
+    if (maze[r][c] == maze[exit_r][exit_c]) {
+        return true;
+    }
+    //cell visited
+
+
+    for (int i = 0; i < 4; i++) {
+        int newR = r + dr[i];
+        int newC = c + dc[i];
+        //0 <= newR/newC < N/M is in bounds
+        if (newR < 0 || newR >= N || newC < 0 || newC >= M) {
+            continue;
+        }
+        else if (maze[newR][newC] == 1) {
+            continue;
+        }
+        else if (visited[newR][newC] == maze[newR][newC]) {
+            continue;
+        }
+        //parent
+
+        if (dfs(newR, newC, maze, visited, parent_r, parent_c, exit_r, exit_c) == true) {
+            return true;
+        }
+    }
+}
 
 // ----------------------------------------------------------
 // MAIN PROGRAM (students add DFS calls and logic)
