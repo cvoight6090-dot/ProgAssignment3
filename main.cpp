@@ -120,17 +120,17 @@ void printPath(pair<int,int> exitcell,
 // bool dfs(……) {
 //     // Your code here
 // }
-bool dfs(int r, int c,const vector<vector<int>>& maze, vector<vector<int>>& visited,
+bool dfs(int r, int c,const vector<vector<int>>& maze, vector<vector<bool>>& visited,
                  vector<vector<int>>& parent_r,
                 vector<vector<int>>& parent_c,int exit_r,int exit_c) {
     int N = maze.size();
     int M = maze[0].size();
 
-    if (maze[r][c] == maze[exit_r][exit_c]) {
+    if (r == exit_r && c == exit_c) {
         return true;
     }
     //cell visited
-
+    visited[r][c] = 1;
 
     for (int i = 0; i < 4; i++) {
         int newR = r + dr[i];
@@ -142,15 +142,18 @@ bool dfs(int r, int c,const vector<vector<int>>& maze, vector<vector<int>>& visi
         else if (maze[newR][newC] == 1) {
             continue;
         }
-        else if (visited[newR][newC] == maze[newR][newC]) {
+        else if (visited[newR][newC] == 1) {
             continue;
         }
         //parent
+        parent_r[newR][newC] = r;
+        parent_c[newR][newC] = c;
 
         if (dfs(newR, newC, maze, visited, parent_r, parent_c, exit_r, exit_c) == true) {
             return true;
         }
     }
+    return false;
 }
 
 // ----------------------------------------------------------
@@ -190,17 +193,17 @@ int main() {
     // STUDENT WORK:
     // Call your DFS, track visited, and fill parent_r and parent_c
     // ------------------------------------------------------
-    // bool found = dfs(ent_r, ent_c, maze, visited, parent_r, parent_c, exit_r, exit_c);
+    bool found = dfs(ent_r, ent_c, maze, visited, parent_r, parent_c, exit_r, exit_c);
 
     // ------------------------------------------------------
     // STUDENT WORK:
     // If found, print the path
     // ------------------------------------------------------
-    // if (found) {
-    //     printPath(exitcell, parent_r, parent_c, ent_r, ent_c);
-    // } else {
-    //     cout << "\nNo path exists.\n";
-    // }
+    if (found) {
+        printPath(exitcell, parent_r, parent_c, ent_r, ent_c);
+    } else {
+        cout << "\nNo path exists.\n";
+    }
 
     return 0;
 }
